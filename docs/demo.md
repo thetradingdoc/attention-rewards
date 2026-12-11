@@ -1,9 +1,24 @@
-# Live demo
-1. Ask a real business to agree to a small incentivized campaign and fund $10 (or clearly label team-funded proof).
-2. Create an ad in Base44 and show Oasis reviewing the creative; human approves.
-3. User opts in and opens the companion alongside an AI tool. No private prompts collected.
-4. User voluntarily completes an eligible exposure; show campaign debit and 70/30 reward split.
-5. Re-submit same event; verify no duplicate reward; show exhaustion and opt-out behavior.
-6. If funding and recipient consent are confirmed, manually pay a real participant and show redacted receipt. Otherwise sandbox only.
-7. Show aggregate campaign report; distinguish views, voluntary feedback and conversions; don't claim attention or ROI without evidence.
-Mandatory Base44 and Oasis must actually run for submission. Confirm full rules, pre-existing code and Track 02 fit with organizers.
+# Consumer demo — 3 minutes
+1. Open actual Base44 app, sign in, opt in: "I like reggae music and technology videos. I have 15 minutes, no purchases." Show clear DEMO/LIVE indicator.
+2. Show provider status and real Oasis run. Agent receives eligible catalog and returns ranked IDs with reasons. For fixtures only: reggae video $0.05 / 3m, technology video $0.08 / 5m, music survey $0.40 / 7m, all hypothetical. If videos-only chosen, total $0.13 / 8m; with all three eligible, $0.53 / 15m. No guaranteed repeat inventory.
+3. Switch to no paid reggae case: honest no-match message and alternative suggestions. Actual music without an approved reward is labeled $0.
+4. User clicks approved offer link/placement and personally completes activity. In demo use synthetic callback through isolated fixture path; in live use provider-confirmed event. Show pending credit, reference and wallet history; repeat same event to prove no double credit.
+5. Simulate clearing/settlement in DEMO or display real status if verified. Use separate seeded sandbox-only balance above configured test minimum to show cashout checkout, reservation and Tremendous sandbox receipt. Do not imply real payment.
+6. Optional: private Oasis room/authorized WhatsApp or iMessage or Slack: "What can I earn in 10 minutes? What is my balance?" Show recommendations and secure wallet link. Verify delivered message, not merely saved configuration.
+## Evidence gates
+| Claim | Evidence required |
+|---|---|
+| Sponsor tools used | running Base44 app and actual Oasis response |
+| Real opportunities | provider response with timestamp, approved placement, eligible reward terms |
+| Actual earned money | verified provider transaction from human action; distinguish pending |
+| Withdrawn money | cleared funded real payout and redacted receipt |
+No claim of daily earnings unless measured; show actual total and time observed, not projected wage.
+## Acceptance tests
+- Opt-out suppresses opportunities; preferences editable/resettable.
+- No-match and unknown time handled; no invented payout; totals recomputed from eligible IDs, exclude spend by default.
+- AI never opens or completes paid tasks; no automatic playback/clicks.
+- Wrong callback authentication rejected; duplicate delivery credits once; reconciliation/reversal offsets; concurrent withdrawal cannot overspend; unknown payout doesn't retry blindly.
+- Another user's wallet inaccessible; group channel contains no private balance; demo and live never mix.
+- Payout failure releases reservation once; sandbox receipt marked test.
+## Today / two-person checklist
+Consumer lead: connect approved Lootably placement or clearly labeled fixtures; real Oasis run; wallet and payout test. Teammate: Base44 UI, onboarding/Discover/Wallet/Cashout, no-match UX and QA. Both: record demo, verify track fit and missing Rules/Judging/Submission tabs with organizer. Don't spend time on advertiser dashboard, browser extension or music licensing today.
