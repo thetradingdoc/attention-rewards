@@ -1,0 +1,74 @@
+{
+  "name": "WalletEvent",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "sandbox",
+        "live"
+      ]
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "reward_confirmed",
+        "reward_cleared",
+        "reward_reversed",
+        "cashout_reserved",
+        "cashout_failed",
+        "cashout_paid"
+      ]
+    },
+    "cents": {
+      "type": "number"
+    },
+    "evidence_ref": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "user_id",
+    "mode",
+    "event_id",
+    "reference",
+    "event_type",
+    "cents",
+    "evidence_ref",
+    "revision"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

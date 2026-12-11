@@ -1,0 +1,61 @@
+{
+  "name": "PayoutRequest",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "sandbox",
+        "live"
+      ]
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "amount_cents": {
+      "type": "number"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "reserved",
+        "submitted",
+        "paid",
+        "failed",
+        "review_required"
+      ]
+    }
+  },
+  "required": [
+    "user_id",
+    "mode",
+    "request_id",
+    "amount_cents",
+    "state"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

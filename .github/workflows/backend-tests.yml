@@ -1,0 +1,22 @@
+name: Backend contracts and tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s backend/tests -v
+      - run: node --test earnability-web/src/lib/offers/intent.test.js earnability-web/src/lib/offerwall/postback.test.js earnability-web/src/lib/finance/ledger.test.js earnability-web/src/lib/intelligence/intelligence.test.js
+      - name: Validate entity schemas
+        run: python -m unittest discover -s backend/tests -p test_base44_schemas.py -v

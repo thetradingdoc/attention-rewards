@@ -1,0 +1,72 @@
+{
+  "name": "ProviderEvidence",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "sandbox",
+        "live"
+      ]
+    },
+    "provider": {
+      "type": "string"
+    },
+    "placement_id": {
+      "type": "string"
+    },
+    "transaction_id": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "unreconciled",
+        "confirmed",
+        "reversed",
+        "review_required"
+      ]
+    },
+    "reward_cents": {
+      "type": "number"
+    },
+    "evidence_ref": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "mode",
+    "provider",
+    "placement_id",
+    "transaction_id",
+    "state",
+    "reward_cents",
+    "evidence_ref"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
