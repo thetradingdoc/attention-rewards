@@ -98,3 +98,6 @@ See [provider evidence, sandbox payout and account isolation](docs/backend-phase
 
 ## Backend phase 4
 [Personalization, adaptive learning and OpenAPI handoff](docs/backend-phase4.md). Natural-language proposals require confirmation, category learning uses explicit feedback, and v4 supports isolated per-user Oasis bindings. Live AI/provider calls remain unverified.
+
+## Provider response readiness
+See [phase 5](docs/backend-phase5.md) for four catalog preview normalizers and the configuration readiness command. New providers are not connected to live discovery yet.
