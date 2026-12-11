@@ -3,6 +3,14 @@
 
 Madison Avenue Media & Advertising Hackathon · December 11, 2026 · Two-person team
 
+## Solution design
+
+![Attention Rewards — consumer solution architecture](docs/assets/solution-architecture.svg)
+
+[Open full-size architecture image](docs/assets/solution-architecture.svg) · [Technical architecture](docs/architecture.md) · [Product audit & evidence gates](docs/audit.md)
+
+**Current status:** proposed design, documentation and local simulation only. No live inventory, agent run, verified reward or funded payout demonstrated yet.
+
 ## Product
 A mobile-friendly Base44 web app that answers: "I like reggae, have 15 minutes, and want to earn. What can I do?"
 The app discovers currently eligible rewarded content and offers, explains their terms, ranks by preferences and expected net earnings, and tracks the user's money from provider confirmation to cashout. It does not need ChatGPT access, a browser extension, an advertiser marketplace, or an AI video generator to work.
@@ -41,6 +49,7 @@ No crypto mining, artificial engagement, B2B marketplace or third-party ad injec
 For reggae: show real paid reggae matches only if returned. Otherwise say "No paid reggae available", offer opt-in related categories or an ordinary non-earning listening link.
 
 ## Repository guide
+- [Product audit and launch gates](docs/audit.md).
 - [AGENTS.md](AGENTS.md): engineering instructions and safety gates.
 - [SKILLS.md](SKILLS.md): capabilities and tool permissions.
 - [PROMPT.md](PROMPT.md): copy into Base44 to build.
@@ -57,3 +66,19 @@ Challenge and Resources PDFs: choose one track; Base44 and Oasis mandatory; VEED
 ## Team handoff
 Consumer owner: profile, recommendations, provider integrations, wallet and evidence. Teammate: UI/UX, QA and optional licensed media templates if useful. Both use the same contracts. Existing Imagination Studio is not required for this consumer MVP.
 No production integrations are connected by these docs. No real earnings have been verified.
+
+## Why this is a business, not another offerwall
+The hypothesis is that a preference-aware AI earning feed makes existing rewarded inventory more useful: choose what you enjoy, exclude activities you dislike, plan around available time, see actual reward terms and understand when money is payable. Validate this against a generic feed; don't claim the differentiation is proven. Advertisers receive legitimate, opted-in human activity, not manufactured clicks. No advertiser dashboard is required for MVP.
+
+## Earnings and sustainability
+Example fixture only: reggae video $0.05 / 3m, tech video $0.08 / 5m, music survey $0.40 / 7m. Videos-only = $0.13 / 8m; all three = $0.53 / 15m if eligible. These are fictional amounts, not repeatable income or live offers. Measure actual completed rewards per minute and cleared payouts instead.
+Platform net contribution = provider revenue − user rewards − payout fees − AI/infrastructure/support costs − reversals and losses. Do not assume a fixed revenue split or promise a daily income. Payout minimum and fee-free option depend on the approved product; batch small payouts only with transparent terms and user consent. See [audit](docs/audit.md).
+
+## Launch gates (today)
+- [ ] Approved provider placement, US inventory and reward terms verified.
+- [ ] Real Base44 app with consent, Discover, Wallet and Checkout.
+- [ ] Real Oasis response for a private test user.
+- [ ] One provider-confirmed human activity or clearly labeled fixture event.
+- [ ] Duplicate / reversal / failed payout tested.
+- [ ] Tremendous sandbox receipt; real payment separately verified if available.
+- [ ] Organizer confirms Track 02 fit and full submission rules.

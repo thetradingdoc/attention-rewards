@@ -1,4 +1,7 @@
 # Solution architecture — consumer pipeline
+
+![Consumer solution design](assets/solution-architecture.svg)
+
 Objective: use AI to turn a user's interests and available time into transparent, eligible, human-completed earning opportunities, with auditable payouts.
 ```mermaid
 flowchart TD
