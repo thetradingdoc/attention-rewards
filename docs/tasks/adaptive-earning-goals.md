@@ -1,0 +1,6 @@
+# Adaptive outcome analytics and earning goals
+Adds Base44-compatible advisory functions for per-user, per-provider/activity historical outcome comparison, rolling window and minimum sample thresholds, and goal progress from cleared earnings only. No network calls, wallet writes, automated activity, or fabricated data. Test fixtures only in tests.
+
+Integration: supply verified server records scoped to the authenticated consumer and explicit mode. A closed-unrewarded outcome requires reliable final outcome evidence; absence of callback is not failure. Pending is excluded. Include elapsed time only when reliably observed and consented, including unsuccessful resolved activities. Rates describe historical observed samples; missing durations and small samples yield null. Never present them as predicted or guaranteed payouts. Goal target is user-chosen; planned amount is conditional, cleared amount only counts toward achievement. Do not infer a completion event from a browser timer.
+
+The comparison function produces advisory metrics, not automatic ranking changes. Existing planner and Oasis integration are unchanged. Use only approved eligible catalog data; do not send personal transaction history to Oasis. Actual collection, persistence, live data, authenticated server function, UI wiring and deployment remain pending. PR is stacked on #5.
