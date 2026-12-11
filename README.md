@@ -82,3 +82,6 @@ Platform net contribution = provider revenue − user rewards − payout fees �
 - [ ] Duplicate / reversal / failed payout tested.
 - [ ] Tremendous sandbox receipt; real payment separately verified if available.
 - [ ] Organizer confirms Track 02 fit and full submission rules.
+
+## Working backend implementation
+See [backend/README.md](backend/README.md) and [Base44 handoff](docs/backend-handoff.md). Local Python demo API now implements recommendation policy, optional Oasis adapter, Lootably preview adapter, transactional test wallet and simulated cashout. No live provider settlement or real/sandbox payout integration is connected.

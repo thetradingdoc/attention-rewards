@@ -3,3 +3,8 @@
 !.env.example
 node_modules/
 dist/
+
+# Local backend artifacts
+__pycache__/
+*.sqlite
+*.sqlite-*
