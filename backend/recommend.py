@@ -1,6 +1,7 @@
 """Human preferences -> eligibility -> model ranking -> deterministic plan."""
 import json, os, re, time, uuid
 from .catalog import request_json
+from .planner import plan_offers
 
 KINDS={"video","audio","survey","offer"}
 def profile(p):
@@ -83,11 +84,8 @@ def recommend(p,offers,feedback=None,seen=(),use_oasis=False):
             ids=ordered; method="oasis"
         except Exception:
             warning="Oasis unavailable or invalid response; deterministic fallback used"
-    by={o["id"]:o for o in pool}; plan=[]; elapsed=0
-    for i in ids:
-        o=by[i]
-        if o["seconds"] is not None and elapsed+o["seconds"]<=p["minutes"]*60:
-            plan.append(o); elapsed+=o["seconds"]
+    by={o["id"]:o for o in pool}
+    plan,elapsed=plan_offers([by[i] for i in ids],p["minutes"]*60,p["goal"])
     return dict(method=method,agent_message_id=evidence,warning=warning,ranked=[by[i] for i in ids],
         plan=plan,estimated_cents=sum(o["cents"] for o in plan),seconds=elapsed,
         unknown_duration_ids=[i for i in ids if by[i]["seconds"] is None],

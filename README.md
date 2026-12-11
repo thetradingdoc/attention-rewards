@@ -88,3 +88,6 @@ See [backend/README.md](backend/README.md) and [Base44 handoff](docs/backend-han
 
 ## Phase 2 backend
 See [provider evidence, sandbox payout and account isolation](docs/backend-phase2.md). Code now includes EdgeCash preview, Lootably report matching, protected multi-account local API and Tremendous testflight order adapter. External calls remain unverified; no live funds or public deployment.
+
+## Backend phase 3
+[Dynamic discovery, exact time planner, conversion webhooks and sandbox order persistence](docs/backend-phase3.md). Live inventory now has an explicit no-fallback API; fixtures remain a separate mode. Docker recipe added, not deployed.

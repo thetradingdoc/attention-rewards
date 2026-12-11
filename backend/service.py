@@ -10,10 +10,13 @@ from .wallet import Wallet
 from .providers import lootably_postback,lootably_report
 from .reconciliation import Evidence
 from .payout import create_sandbox_order,lookup_sandbox_order
+from .discovery import Discovery
+from .conversions import Conversions,parse_webhook
+from .sandbox_state import SandboxState
 
 def handler(wallet,users,operator):
     if len(operator)<32 or operator in users.values(): raise ValueError("Separate operator token required")
-    evidence=Evidence(wallet); offers=fixtures(); by={o["id"]:o for o in offers}
+    evidence=Evidence(wallet); discovery=Discovery(wallet); conversions=Conversions(wallet); sandbox=SandboxState(wallet); offers=fixtures(); by={o["id"]:o for o in offers}
     # Oasis room is dedicated to a single configured account, not shared among customers.
     oasis_user=os.getenv("OASIS_DEMO_USER","")
     class H(BaseHTTPRequestHandler):
@@ -34,6 +37,15 @@ def handler(wallet,users,operator):
                     if any(len(v)!=1 for v in raw.values()): raise ValueError("Duplicate field")
                     event=lootably_postback({k:v[0] for k,v in raw.items()},os.environ["LOOTABLY_POSTBACK_SECRET"])
                     evidence.ingest(event,users); return self.reply(200,"1",True)
+                if path.path=="/v3/provider/lootably" and self.command=="POST":
+                    if os.getenv("LOOTABLY_APPROVED")!="yes": return self.reply(503,{"error":"Provider disabled"})
+                    n=int(self.headers.get("Content-Length","0"))
+                    if not 0<n<=32768: raise ValueError("Invalid size")
+                    body=json.loads(self.rfile.read(n))
+                    if not isinstance(body,dict): raise ValueError("Invalid body")
+                    e=parse_webhook({k.lower():v for k,v in self.headers.items()},body,os.environ["LOOTABLY_WEBHOOK_SECRET"],os.environ["LOOTABLY_PLACEMENT_ID"])
+                    conversions.ingest(e,users)
+                    return self.reply(200,{"ok":True})
                 auth=self.headers.get("Authorization","")
                 admin=hmac.compare_digest(auth,"Bearer "+operator)
                 u=identify(auth,users)
@@ -53,6 +65,13 @@ def handler(wallet,users,operator):
                     if not 0<(end-start).total_seconds()<=31*86400: raise ValueError("Invalid date range")
                     out=evidence.reconcile(lootably_report(p["start"],p["end"]))
                 elif not u: return self.reply(403,{"error":"Consumer account required"})
+                elif route==("POST","/v3/profile"): out=discovery.save_profile(u,p)
+                elif route==("GET","/v3/profile"): out={"profile":discovery.get_profile(u)}
+                elif route==("POST","/v3/inventory/refresh"): out=discovery.fetch(u,p["provider"],p["context"])
+                elif route==("POST","/v3/recommend"): out=discovery.plan(u,p["mode"],u==oasis_user and os.getenv("OASIS_ENABLED")=="yes")
+                elif route==("POST","/v3/launch"): out=discovery.launch(u,p["offer_id"])
+                elif route==("GET","/v3/conversions"): out={"mode":"live_evidence_only","events":conversions.summary(u)}
+                elif route==("GET","/v3/sandbox/orders"): out={"mode":"sandbox","orders":sandbox.get(u)}
                 elif route==("GET","/v2/catalog"): out={"mode":"demo","offers":offers}
                 elif route==("GET","/v2/wallet"): out=wallet.snapshot(u)
                 elif route==("GET","/v2/provider-evidence"): out={"mode":"live_evidence_only","events":evidence.for_user(u),"cashout_enabled":False}
@@ -73,12 +92,12 @@ def handler(wallet,users,operator):
                     state=wallet.reserve(u,p["id"],p["amount_cents"])
                     if state["state"]!="reserved": raise ValueError("Payout already finalized")
                     # Unknown result leaves reservation intact; retrieve using stable external ID.
-                    out=create_sandbox_order(u,p["id"],state["amount"])
+                    out=sandbox.record(u,p["id"],state["amount"],create_sandbox_order(u,p["id"],state["amount"]))
                 elif route==("POST","/v2/sandbox/lookup"):
                     with wallet.tx() as c:
                         r=c.execute("SELECT amount FROM payouts WHERE user=? AND id=?",(u,p["id"])).fetchone()
                         if not r: raise ValueError("Unknown payout")
-                    out=lookup_sandbox_order(u,p["id"],r["amount"])
+                    out=sandbox.record(u,p["id"],r["amount"],lookup_sandbox_order(u,p["id"],r["amount"]))
                 else: return self.reply(404,{"error":"Not found"})
                 self.reply(200,out)
             except (KeyError,ValueError,TypeError,ArithmeticError): self.reply(400,{"error":"Invalid request or state"})
