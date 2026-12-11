@@ -1,0 +1,69 @@
+{
+  "name": "ConsumerPreferences",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "consent": {
+      "type": "boolean"
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "minutes": {
+      "type": "number"
+    },
+    "goal": {
+      "type": "string",
+      "enum": [
+        "earnings",
+        "relevance"
+      ]
+    },
+    "no_purchase": {
+      "type": "boolean"
+    },
+    "videos_only": {
+      "type": "boolean"
+    },
+    "no_surveys": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "user_id",
+    "consent",
+    "interests",
+    "minutes",
+    "goal",
+    "no_purchase",
+    "videos_only",
+    "no_surveys"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
