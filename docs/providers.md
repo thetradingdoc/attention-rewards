@@ -25,3 +25,6 @@ Lootably postback docs currently state only status 1 (completed) callbacks are s
 Tremendous sandbox is available for test orders (fake money). Configure product and funding source using official docs; choose approved live methods only after approval, verified cleared balance and funding. Payment acceptance is not equivalent to user payouts. No real-money request by AI.
 ## Open questions
 "ACES mining" is not identified from the supplied materials. Obtain exact product/API link and verify terms before considering it; no mining or compute-sharing in MVP. No assumption it is a provider.
+
+## Expanded provider alternatives
+See [provider shortlist](provider-shortlist.md) and [registry](../backend/provider_registry.json) for all 12 alternatives plus Lootably, onboarding, test capability and exact implementation status. No new live connections are implied.

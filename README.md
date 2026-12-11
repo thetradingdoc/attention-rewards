@@ -24,6 +24,10 @@ The app discovers currently eligible rewarded content and offers, explains their
 6. Wallet shows earned, pending, available, cashout-in-progress, paid, reversals and transaction history. User chooses a payout and confirms checkout.
 7. Optional: ask Oasis in a private authorized room or supported messaging channel for recommendations or a balance link. The web app remains the financial source of truth.
 
+## Reward provider shortlist
+
+Lootably approval is pending. See the [13-provider registration and integration matrix](docs/provider-shortlist.md) and [machine-readable registry](backend/provider_registry.json). Try Offerwall.me and ClixWall first; neither guarantees instant approval. Existing Lootably and EdgeCash adapters remain externally unverified; other providers are planned/research only.
+
 ## Stack and priority
 | Tool | Role | Status |
 |---|---|---|
