@@ -60,6 +60,6 @@ def fetch_lootably(user_id, ip_address, user_agent):
           "userData":{"userID":user_id,"ipAddress":ip_address,"userAgentHeader":user_agent}}
     raw=request_json("https://api.lootably.com/api/v2/offers/get",body)
     # Handle documented list and explicit wrapped list; fail closed on other response.
-    rows=raw if isinstance(raw,list) else raw.get("data") if isinstance(raw,dict) else None
+    rows=raw.get("data",{}).get("offers") if isinstance(raw,dict) and raw.get("success") is True and isinstance(raw.get("data"),dict) else None
     if not isinstance(rows,list): raise RuntimeError("Unrecognized provider response")
     return [o for r in rows if isinstance(r,dict) and (o:=normalize(r,rate)) is not None]

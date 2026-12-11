@@ -85,3 +85,6 @@ Platform net contribution = provider revenue − user rewards − payout fees �
 
 ## Working backend implementation
 See [backend/README.md](backend/README.md) and [Base44 handoff](docs/backend-handoff.md). Local Python demo API now implements recommendation policy, optional Oasis adapter, Lootably preview adapter, transactional test wallet and simulated cashout. No live provider settlement or real/sandbox payout integration is connected.
+
+## Phase 2 backend
+See [provider evidence, sandbox payout and account isolation](docs/backend-phase2.md). Code now includes EdgeCash preview, Lootably report matching, protected multi-account local API and Tremendous testflight order adapter. External calls remain unverified; no live funds or public deployment.
