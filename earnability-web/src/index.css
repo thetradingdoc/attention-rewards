@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Earnability — Ronin Marketing palette */
+    --brand-ink: 240 25% 3%; /* #06060A */
+    --brand-surface: 240 17% 8%; /* #111118 */
+    --brand-surface-raised: 240 15% 11%;
+    --brand-border: 240 16% 16%; /* #232330 */
+    --brand-foreground: 240 16% 96%; /* #F4F4F7 */
+    --brand-secondary: 240 11% 81%; /* #C9C9D4 */
+    --brand-primary: 1 91% 43%; /* #D00D0A */
+    --brand-primary-ink: 0 0% 100%;
+    --brand-focus: 2 88% 51%; /* #F01B12 */
+    --brand-coral: 5 100% 72%; /* lighter red for text on dark */
+    --brand-pending: 38 88% 68%; /* pending money */
+    --brand-success: 152 52% 55%; /* available / success */
+
+    /* Theme tokens (dark only) */
+    --background: 240 25% 3%;
+    --foreground: 240 16% 96%;
+    --card: 240 17% 8%;
+    --card-foreground: 240 16% 96%;
+    --popover: 240 17% 8%;
+    --popover-foreground: 240 16% 96%;
+    --primary: 1 91% 43%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 15% 11%;
+    --secondary-foreground: 240 16% 96%;
+    --muted: 240 15% 11%;
+    --muted-foreground: 240 11% 81%;
+    --accent: 240 15% 14%;
+    --accent-foreground: 240 16% 96%;
+    --destructive: 1 91% 43%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 16% 16%;
+    --input: 240 16% 20%;
+    --ring: 2 88% 51%;
+    --chart-1: 1 91% 43%;
+    --chart-2: 5 100% 72%;
+    --chart-3: 38 88% 68%;
+    --chart-4: 152 52% 55%;
+    --chart-5: 240 11% 81%;
+    --radius: 0.75rem;
+
+    --font-heading: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+    --sidebar-background: 240 25% 3%;
+    --sidebar-foreground: 240 16% 96%;
+    --sidebar-primary: 1 91% 43%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 15% 11%;
+    --sidebar-accent-foreground: 240 16% 96%;
+    --sidebar-border: 240 16% 16%;
+    --sidebar-ring: 2 88% 51%;
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: hsl(var(--brand-primary));
+    color: hsl(var(--brand-primary-ink));
+  }
+}
+
+@layer utilities {
+  .glow-accent {
+    background-image: radial-gradient(
+      80% 70% at 10% 0%,
+      hsl(var(--brand-primary) / 0.16) 0%,
+      hsl(var(--brand-primary) / 0.04) 40%,
+      transparent 74%
+    );
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

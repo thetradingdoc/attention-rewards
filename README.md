@@ -1,7 +1,9 @@
-# Attention Rewards — Consumer-first
+# Earnability
 **Earn from activities you actually enjoy.** AI personalizes the experience; humans complete authorized activities; providers confirm rewards.
 
 Madison Avenue Media & Advertising Hackathon · December 11, 2026 · Two-person team
+
+**[Open the public Earnability demo](https://adorable-focus-earn-flow.base44.app/)** · [Base44 app source](earnability-web/)
 
 ## Solution design
 
@@ -9,7 +11,7 @@ Madison Avenue Media & Advertising Hackathon · December 11, 2026 · Two-person 
 
 [Open full-size architecture image](docs/assets/solution-architecture.svg) · [Technical architecture](docs/architecture.md) · [Product audit & evidence gates](docs/audit.md)
 
-**Current status:** proposed design, documentation and local simulation only. No live inventory, agent run, verified reward or funded payout demonstrated yet.
+**Current status:** The published Base44 demo ranks mock offers with Oasis and simulates reward confirmation and wallet history. Live provider inventory, verified real rewards, and funded payouts remain pending.
 
 ## Product
 A mobile-friendly Base44 web app that answers: "I like reggae, have 15 minutes, and want to earn. What can I do?"
