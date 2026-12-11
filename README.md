@@ -91,3 +91,6 @@ See [provider evidence, sandbox payout and account isolation](docs/backend-phase
 
 ## Backend phase 3
 [Dynamic discovery, exact time planner, conversion webhooks and sandbox order persistence](docs/backend-phase3.md). Live inventory now has an explicit no-fallback API; fixtures remain a separate mode. Docker recipe added, not deployed.
+
+## Backend phase 4
+[Personalization, adaptive learning and OpenAPI handoff](docs/backend-phase4.md). Natural-language proposals require confirmation, category learning uses explicit feedback, and v4 supports isolated per-user Oasis bindings. Live AI/provider calls remain unverified.

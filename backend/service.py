@@ -13,10 +13,13 @@ from .payout import create_sandbox_order,lookup_sandbox_order
 from .discovery import Discovery
 from .conversions import Conversions,parse_webhook
 from .sandbox_state import SandboxState
+from .api_v4 import APIv4
+from pathlib import Path
 
 def handler(wallet,users,operator):
     if len(operator)<32 or operator in users.values(): raise ValueError("Separate operator token required")
     evidence=Evidence(wallet); discovery=Discovery(wallet); conversions=Conversions(wallet); sandbox=SandboxState(wallet); offers=fixtures(); by={o["id"]:o for o in offers}
+    v4=APIv4(discovery)
     # Oasis room is dedicated to a single configured account, not shared among customers.
     oasis_user=os.getenv("OASIS_DEMO_USER","")
     class H(BaseHTTPRequestHandler):
@@ -30,6 +33,8 @@ def handler(wallet,users,operator):
             path=urlsplit(self.path)
             if path.path=="/health" and self.command=="GET":
                 return self.reply(200,{"mode":"demo","live_money":False,"sandbox_enabled":os.getenv("TREMENDOUS_SANDBOX_ENABLED")=="yes"})
+            if path.path=="/openapi.json" and self.command=="GET":
+                return self.reply(200,json.loads((Path(__file__).parent/"openapi.json").read_text()))
             try:
                 if path.path=="/v2/provider/lootably" and self.command=="GET":
                     if os.getenv("LOOTABLY_APPROVED")!="yes": return self.reply(503,{"error":"Provider disabled"})
@@ -65,6 +70,9 @@ def handler(wallet,users,operator):
                     if not 0<(end-start).total_seconds()<=31*86400: raise ValueError("Invalid date range")
                     out=evidence.reconcile(lootably_report(p["start"],p["end"]))
                 elif not u: return self.reply(403,{"error":"Consumer account required"})
+                elif path.path.startswith("/v4/"):
+                    out=v4.dispatch(route,u,p)
+                    if out is None: return self.reply(404,{"error":"Not found"})
                 elif route==("POST","/v3/profile"): out=discovery.save_profile(u,p)
                 elif route==("GET","/v3/profile"): out={"profile":discovery.get_profile(u)}
                 elif route==("POST","/v3/inventory/refresh"): out=discovery.fetch(u,p["provider"],p["context"])

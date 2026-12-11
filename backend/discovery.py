@@ -11,14 +11,21 @@ class Discovery:
         with wallet.tx() as c:
             c.execute("CREATE TABLE IF NOT EXISTS catalog_snapshot(user TEXT, provider TEXT, offer TEXT, data TEXT, fetched INTEGER, PRIMARY KEY(user,provider,offer))")
             c.execute("CREATE TABLE IF NOT EXISTS consumer_profile(user TEXT PRIMARY KEY, data TEXT NOT NULL)")
+            c.execute("CREATE TABLE IF NOT EXISTS preference_revision(user TEXT PRIMARY KEY, revision INTEGER NOT NULL)")
     def save_profile(self,user,p):
         p=profile(p)
         with self.wallet.tx() as c:
-            c.execute("INSERT INTO consumer_profile VALUES(?,?) ON CONFLICT(user) DO UPDATE SET data=excluded.data",(user,json.dumps(p)))
-            if not p["consent"]:
-                c.execute("DELETE FROM catalog_snapshot WHERE user=?",(user,))
-                c.execute("DELETE FROM feedback WHERE user=?",(user,))
+            self.write_profile(c,user,p)
         return p
+    def write_profile(self,c,user,p):
+        c.execute("INSERT INTO consumer_profile VALUES(?,?) ON CONFLICT(user) DO UPDATE SET data=excluded.data",(user,json.dumps(p)))
+        c.execute("INSERT INTO preference_revision VALUES(?,1) ON CONFLICT(user) DO UPDATE SET revision=revision+1",(user,))
+        tables={r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if "preference_proposals" in tables: c.execute("DELETE FROM preference_proposals WHERE user=?",(user,))
+        if not p["consent"]:
+            c.execute("DELETE FROM catalog_snapshot WHERE user=?",(user,))
+            c.execute("DELETE FROM feedback WHERE user=?",(user,))
+            if "learning_feedback" in tables: c.execute("DELETE FROM learning_feedback WHERE user=?",(user,))
     def get_profile(self,user):
         with self.wallet.tx() as c:
             r=c.execute("SELECT data FROM consumer_profile WHERE user=?",(user,)).fetchone()

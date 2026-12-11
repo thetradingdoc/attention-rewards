@@ -1,0 +1,17 @@
+# Phase 4: personalization, learning and API contract
+## Implemented
+Natural language: optional real Oasis extraction of explicit preference patch; conservative English parser fallback; never interprets consent from text. Preview then confirm a one-use, 10-minute proposal tied to account and profile revision. Edit before confirmation. Raw message not persisted locally; sending to Oasis requires explicit allow_ai; Oasis retains its own messages under its policy. Consent set only through structured profile API. Opt-out clears cached inventory and feedback, not financial history. A proposal is not an earning claim.
+Learning: explicit like/dislike/neutral on a currently visible offer; each user/mode/offer rating replaces previous one. Category and activity-type weights decay over 30 days, capped, max 200 ratings per mode. New similar offers can benefit; no inferred sensitive demographics, no automatic engagement, no learning from private chats. Reset supported. No model training; explainable adaptive ranking. Confirmed preferences/eligibility are hard constraints, learning never bypasses them.
+Oasis: set OASIS_ENABLED=yes and OASIS_BINDINGS_JSON mapping each user to unique private room_id AND agent_id. Team provisions rooms and agents, disables memory recall and connected tools, verifies human membership and workspace isolation before use. API checks room visibility and agent membership; correlates replies by random request ID. No wallet/payment authority. No shared room. Existing v2/v3 legacy single-user Oasis paths are deprecated. Live execution still requires credentials.
+## Contract
+See openapi.json (OpenAPI 3.1) for v4 personalization and v2/v3 wallet/discovery integration. Server publishes GET /openapi.json. Local loopback service, bearer tokens scoped to pre-provisioned account, never put token in browser. API schema is not a certification of public-production readiness. Live payout and settlement remain disabled.
+## Flow for Base44
+1. POST /v4/preferences with explicit consent and confirmed initial profile (or consent false for proposal preview).
+2. POST /v4/preferences/propose with {"text":"I like reggae and technology. Videos only. I have 15 minutes, no purchases.","allow_ai":true}. Render preview/patch, unresolved, method and warning. Ask confirmation.
+3. POST /v4/preferences/confirm with proposal_id, confirmed:true, optional edits. No consent changed by the agent.
+4. POST /v3/inventory/refresh using approved provider and actual consented context. No fake fallback. POST /v4/recommend with mode:"live_inventory", allow_ai:true. For explicit demo mode only, fixture offers are used.
+5. POST /v4/feedback with mode, offer_id, value (-1 dislike, 0 remove, 1 like). Recommend again; scores transfer to similar categories. GET /v4/preferences or POST /v4/learning with mode for explanation; POST /v4/learning/reset with confirmed:true resets learning.
+6. Launch provider activity via /v3/launch; ledger and payout continue to use existing endpoints. No live money is unlocked.
+## Remaining
+Real Oasis API calls and provider/payout test with keys; robust public auth/gateway/rate limits; per-user agent provisioning lifecycle and remote deletion; verified funded settlement; EdgeCash conversion verification; messaging integration. All local tests use real local SQLite/HTTP; external calls are mocked only in contract tests, never presented as live.
+Official Oasis API: https://docs.joinoasis.com/api

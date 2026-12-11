@@ -27,7 +27,7 @@ def eligible(p, offers, seen=()):
 
 def matches(p,o):
     hay=" ".join([o["title"],*o["tags"]]).lower()
-    return sum(1 for t in p["interests"] if t and t in hay)
+    return sum(1 for t in p["interests"] if t and re.search(r"(?<!\w)"+re.escape(t)+r"(?!\w)",hay))
 
 def local_order(p,offers,feedback):
     def key(o):
@@ -70,7 +70,7 @@ def oasis_order(p,offers,feedback):
             except (ValueError,KeyError,TypeError): continue
     raise RuntimeError("No validated Oasis response")
 
-def recommend(p,offers,feedback=None,seen=(),use_oasis=False):
+def recommend(p,offers,feedback=None,seen=(),use_oasis=False,ranker=None):
     p=profile(p); feedback=feedback or {}
     pool=eligible(p,offers,seen)
     matching=[o for o in pool if matches(p,o)>0]
@@ -80,7 +80,7 @@ def recommend(p,offers,feedback=None,seen=(),use_oasis=False):
     ids=local_order(p,pool,feedback)
     if use_oasis and pool:
         try:
-            ordered,evidence=oasis_order(p,pool,feedback)
+            ordered,evidence=(ranker or oasis_order)(p,pool,feedback)
             ids=ordered; method="oasis"
         except Exception:
             warning="Oasis unavailable or invalid response; deterministic fallback used"
