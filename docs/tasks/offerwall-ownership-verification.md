@@ -2,7 +2,7 @@
 
 Owner: Base44 / Earnability teammate.
 Dependency: PR #1 (postback deployment and verification file).
-Status: deployment and provider verification pending.
+Status: verification file published and checked. Publisher account verification is pending.
 
 ## Goal
 Unblock the publisher placement so the backend team can test approved, real advertising inventory. Do not change frontend design or enable live wallet credits.
@@ -29,8 +29,8 @@ When Offerwall.me issues placement credentials, the account owner configures the
 The previously deployed postback URL is https://adorable-focus-earn-flow.base44.app/api/public-routes/offerwall-postback . It remains fail-closed until authenticated processing and durable transaction storage are ready. Keep all real wallet credits and live cashouts disabled.
 
 ## Acceptance criteria
-- [ ] Exact verification asset published; publicly accessible with correct contents.
-- [ ] Share the URL and HTTP status in this PR, with no sensitive data.
+- [x] Exact verification asset published. On December 11, 2026, an unauthenticated GET returned HTTP 200 and the exact 24 bytes committed in this PR.
+- [x] Verification URL and HTTP status recorded here.
 - [ ] Publisher owner confirms website verification result.
 - [ ] Record placement review/approval status and whether live API access is available.
 - [ ] Report which credentials/configuration are available by name only; confirm secure server-side configuration.
