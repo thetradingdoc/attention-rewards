@@ -1,6 +1,6 @@
 # P0: Deploy Offerwall.me postback on Base44
 
-**Owner:** Earnability Base44/frontend teammate. **Status:** implementation and deployment required. **Blocked task:** Offerwall.me publisher placement registration requires a public HTTPS postback URL.
+**Owner:** Earnability Base44/frontend teammate. **Status:** fail-closed postback deployed on Base44. Authenticated provider testing and durable recording remain pending. **Blocked task:** Offerwall.me publisher placement registration requires a public HTTPS postback URL.
 
 Published app: https://adorable-focus-earn-flow.base44.app/
 
@@ -29,8 +29,8 @@ Create and deploy a backend function named offerwallPostback for Earnability. Fo
 
 ## Acceptance criteria
 
-- [ ] Function implemented and deployed on the actual Base44 project.
-- [ ] Exact HTTPS endpoint copied from deployment (not an assumed route).
+- [x] Fail-closed server route implemented and deployed on the actual Base44 project.
+- [x] Exact HTTPS endpoint verified on the deployment.
 - [ ] Unauthenticated requests rejected; provider test notification accepted only with valid configured authentication.
 - [ ] Duplicate delivery cannot add a second reward; reversal recorded safely.
 - [ ] Provider test event remains separate from actual earnings.
@@ -38,4 +38,10 @@ Create and deploy a backend function named offerwallPostback for Earnability. Fo
 - [ ] Share endpoint URL, deployment status, and redacted test result in this PR; never commit keys.
 - [ ] Submit updated export/source to GitHub.
 
-If provider credentials are not yet available, deploy a fail-closed endpoint and mark authenticated testing blocked until placement setup is completed. This PR is a task handoff only, not the function implementation.
+## Deployment verification
+
+Single Postback URL: https://adorable-focus-earn-flow.base44.app/api/public-routes/offerwall-postback
+
+Verified December 11, 2026. The public demo opens with HTTP 200. The postback URL returns HTTP 405 with `Allow: POST` for GET. An unauthenticated form POST to the deployed route returns HTTP 503 with `Cache-Control: no-store` because the placement secret and durable transaction storage are pending. The handler writes no records and changes no balances. Offerwall.me will not receive a success acknowledgment in this state.
+
+Local tests cover raw form parsing, invalid signatures with a test secret, and rejection of even a correctly signed notification before storage is wired. Before enabling success acknowledgments, configure `OFFERWALL_ME_POSTBACK_SECRET` in Base44, add an authenticated user-to-placement mapping and atomic transaction storage, reconcile provider status independently, then verify a signed provider delivery, retries, and reversals. Keep the demo wallet separate.
