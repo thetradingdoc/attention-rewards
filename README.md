@@ -1,7 +1,7 @@
 # Earnability
 **Earn from activities you actually enjoy.** AI personalizes the experience; humans complete authorized activities; providers confirm rewards.
 
-Madison Avenue Media & Advertising Hackathon · December 11, 2026 · Two-person team
+Madison Avenue Media & Advertising Hackathon · December 11, 2026 · [Otis Richard Jr](https://github.com/thetradingdoc) and [Terry Ndifor](https://github.com/Terrxnce)
 
 **[Open the public Earnability demo](https://adorable-focus-earn-flow.base44.app/)** · [Base44 app source](earnability-web/)
 
@@ -25,6 +25,17 @@ The app discovers currently eligible rewarded content and offers, explains their
 5. Verified provider callback credits a pending reward. Reconciliation and settlement make eligible funds available.
 6. Wallet shows earned, pending, available, cashout-in-progress, paid, reversals and transaction history. User chooses a payout and confirms checkout.
 7. Optional: ask Oasis in a private authorized room or supported messaging channel for recommendations or a balance link. The web app remains the financial source of truth.
+
+### Check the five-minute filter in Discover
+
+Use the [demo catalog](earnability-web/src/lib/offers/fixtures.js) in the **Standard** scenario. This check stops at the offer list. It needs no provider account, completed activity or payout.
+
+1. In Discover, enter `technology`, select **5 minutes** and turn on **No purchase**. Leave **Videos only** and **No surveys** off. Select **Find activities**.
+2. Check that **Tech Briefing: On-Device AI in 2026** appears. It lasts exactly 300 seconds and lists an estimated $0.08 in demo rewards. **Smart Home Starter Bundle Review** takes only four minutes, but it requires a purchase and should be absent.
+3. Turn **No purchase** off. The bundle should appear alongside the briefing. Turn it back on and confirm the bundle disappears again.
+4. To check for stale results, request a ranking with **No purchase** off and switch it on while Oasis is responding. A late reply must leave the bundle hidden. If Oasis is unavailable, check the local results and record the live ranking step as untested.
+
+The [filter](earnability-web/src/lib/offers/adapter.js) checks each activity against the time limit. The [Discover page](earnability-web/src/routes/index.jsx) discards rankings when the filters change. The amounts above are sample values and never count as confirmed earnings.
 
 ## Reward provider shortlist
 
